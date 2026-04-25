@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CTH COMMUNITY</title>
+
+<style>
+body {
+  font-family: Arial;
+  background: #f2f3f7;
+  margin: 0;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  padding: 15px;
+  font-weight: bold;
+}
+
+.active { color: green; }
+
+.card {
+  background: white;
+  margin: 15px;
+  padding: 20px;
+  border-radius: 15px;
+  text-align: center;
+}
+
+.timer {
+  font-size: 40px;
+  color: blue;
+}
+
+.big { color: blue; font-size: 40px; }
+.small { color: orange; font-size: 40px; }
+
+.btn {
+  padding: 12px;
+  margin: 10px;
+  border-radius: 10px;
+  border: none;
+  font-weight: bold;
+}
+
+.copy { border: 2px solid blue; color: blue; }
+.reset { border: 2px solid red; color: red; }
+
+</style>
+</head>
+
+<body>
+
+<div class="header">
+  <div>CTH COMMUNITY</div>
+  <div class="active">● AI ACTIVE</div>
+</div>
+
+<div class="card">
+  <h3 id="period">PERIOD: Loading...</h3>
+  <div id="timer" class="timer">00:30</div>
+</div>
+
+<div class="card">
+  <h3>DB ANALYZED SUGGESTION</h3>
+  <div id="result">--</div>
+</div>
+
+<div style="text-align:center;">
+  <button class="btn copy">COPY SIGNAL</button>
+  <button class="btn reset">RESET ALL</button>
+</div>
+
+<script>
+
+let time = 60;
+
+// 🔥 API CALL
+async function getData() {
+  let res = await fetch("https://draw.ar-lottery01.com/WinGo/WinGo_1M/GetHistoryIssuePage.json");
+  let data = await res.json();
+
+  let latest = data.data.list[0];
+
+  let period = latest.issue;
+  let number = parseInt(latest.code);
+
+  document.getElementById("period").innerText = "PERIOD: " + period;
+
+  // BIG / SMALL LOGIC
+  let resultText = "";
+  if (number >= 5) {
+    resultText = "BIG";
+    document.getElementById("result").className = "big";
+  } else {
+    resultText = "SMALL";
+    document.getElementById("result").className = "small";
+  }
+
+  document.getElementById("result").innerText = resultText + " (" + number + ")";
+}
+
+// ⏱ TIMER
+setInterval(() => {
+  time--;
+
+  document.getElementById("timer").innerText =
+    "00:" + String(time).padStart(2,'0');
+
+  if (time <= 0) {
+    getData();
+    time = 60;
+  }
+
+}, 1000);
+
+// पहली बार call
+getData();
+
+</script>
+
+</body>
+</html>
